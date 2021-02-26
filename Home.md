@@ -1,1 +1,2 @@
-Welcome to the isbn wiki!
+* [Deprecated methods](https://github.com/biblys/isbn/wiki/Deprecated-methods)
+* [Test your code against the last commit on develop branch](https://github.com/biblys/isbn/wiki/Test-your-code-against-the-last-commit-on-develop-branch)
