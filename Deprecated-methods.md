@@ -14,12 +14,13 @@ if ($isbn->isValid()) {
 }
 ```
 
-Starting from 2.4.0, `isValid` and `getErrors` nows both throw a deprecation warning:
+Starting from 2.4.0, `isValid` and `getErrors` nows both issue a deprecation warning:
 
-> Isbn->isValid is deprecated and will be removed in the future. Use ISBN::validate... instead.
-> Isbn->getErrors is deprecated and will be removed in the future. Use ISBN::validate... instead.
+> Isbn->isValid is deprecated and will be removed in the future. Use ISBN::validateAs… methods instead.
 
-The recommend way to do this is now to use one of the `ISBN::validate*` static methods introduced in 2.4.0. Each format that can be parsed by the library has its own validation method:
+> Isbn->getErrors is deprecated and will be removed in the future. Use ISBN::validateAs… methods instead.
+
+The recommend way to do validation is now to use one of the `ISBN::validateAs…` static methods introduced in 2.4.0. Each format that can be parsed by the library has its own validation method:
 
 - `validateAsIsbn10`
 - `validateAsIsbn13`
@@ -37,32 +38,4 @@ try {
 }
 ```
 
-Note that the `format` method also throws an exception if formatting an invalid ISBN is attempted, so you don’t need to call `validate`  before `format`.
-
-## getErrors
-
-Before 2.1.0, 
-
-```
-$isbn = new Isbn("9781234567890");
-if (!$isbn->isValid()) {
-  $errors = $isbn->getErrors();
-  echo "Sorry, ISBN is invalid because: $errors";
-}
-```
-
-Starting from 2.4.0, it nows throws a deprecation warning:
-
-> Isbn->getErrors is deprecated and will be removed in the future. Use Isbn->validate instead.
-
-The recommend way to do this is now to use the `validate` method introduced in 2.1.0. It throws an exception if the ISBN is invalid. 
-
-```
-$isbn = new Isbn("9781234567890");
-try {
-  $isbn->validate();
-} catch(Exception $e) {
-  $error = $e->getMessage();
-  echo "Sorry, ISBN is invalid because: $error";
-}
-```
+Note that the `convertAs…` methods also will throws an `Exception` if input is so badly formed that in cannot be parsed, but otherwise it will still attempt to format the input event is hyphen are misplaced or checksum character is invalid.
