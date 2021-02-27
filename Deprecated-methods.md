@@ -1,8 +1,8 @@
-## `isValid` and `getErrors`
+## `Isbn->isValid` and `Isbn->getErrors`
 
 Before 2.1.0:
-- the `isValid` method was the only way to check an ISBN’s validity. It returned a boolean. 
-- the `getErrors` method was the only way to get an ISBN’s validity problems. It returned a list of errors as a string. 
+- the `Isbn->isValid` method was the only way to check an ISBN’s validity. It returned a boolean. 
+- the `Isbn->getErrors` method was the only way to get an ISBN’s validity problems. It returned a list of errors as a string. 
 
 ```php
 $isbn = new Isbn("9781234567890");
@@ -14,17 +14,17 @@ if ($isbn->isValid()) {
 }
 ```
 
-Starting from 2.4.0, `isValid` and `getErrors` nows both issue a deprecation warning:
+Starting from 2.4.0, `Isbn->isValid` and `Isbn->getErrors` nows both issue a deprecation warning:
 
 > Isbn->isValid is deprecated and will be removed in the future. Use ISBN::validateAs… methods instead.
 
 > Isbn->getErrors is deprecated and will be removed in the future. Use ISBN::validateAs… methods instead.
 
-The recommend way to do validation is now to use one of the `ISBN::validateAs…` static methods introduced in 2.4.0. Each format that can be parsed by the library has its own validation method:
+The recommend way to do validation is now to use one of the `ISBN::validateAs…` methods introduced in 2.4.0. They do not require to instantiate an `Isbn` object and can be called statically. Each format that can be parsed by the library has its own validation method:
 
-- `validateAsIsbn10`
-- `validateAsIsbn13`
-- `validateAsEan13`
+- `ISBN::validateAsIsbn10(string $input): void`
+- `ISBN::validateAsIsbn13(string $input): void`
+- `ISBN::validateAsEan13(string $input): void`
 
 They throw an `Exception` if the string passed as the first argument does not matched the required format. 
 
@@ -38,4 +38,17 @@ try {
 }
 ```
 
-Note that the `convertAs…` methods also will throws an `Exception` if input is so badly formed that in cannot be parsed, but otherwise it will still attempt to format the input event is hyphen are misplaced or checksum character is invalid.
+Note that the `ISBN::convertAs…` methods also will throws an `Exception` if input is so badly formed that in cannot be parsed, but otherwise it will still attempt to format the input event is hyphen are misplaced or checksum character is incorrect.
+
+## `validate`
+
+Introduced in 2.1.0, the `validate` method was a more modern way to validate an input, using exception. Still, it would only throw if parsing the string was impossible, and input would still be validated if, let's say, checksum was incorrect or hyphens were misplaced. Also, it was impossible to specify against which format (ISBN-10, ISBN-13, EAN-13) the input should be validated.
+
+try {
+    $input = new Isbn("978-2-84344-949-9";
+    $isbn13 = ISBN::validateAsIsbn13($input);
+    echo "ISBN $input is valid!";
+} catch(Exception $e) { // Will throw because third hyphen is misplaced
+    echo "ISBN $input is invalid: ".$e->getMessage();
+}
+```
