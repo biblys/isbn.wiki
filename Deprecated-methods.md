@@ -19,19 +19,19 @@ Starting from 2.4.0, `isValid` and `getErrors` nows both throw a deprecation war
 > Isbn->isValid is deprecated and will be removed in the future. Use ISBN::validate... instead.
 > Isbn->getErrors is deprecated and will be removed in the future. Use ISBN::validate... instead.
 
-The recommend way to do this is now to use one of the `ISBN::validate*` static methods introduced in 2.1.0. Each format that can be parsed by the library has its own validation method:
+The recommend way to do this is now to use one of the `ISBN::validate*` static methods introduced in 2.4.0. Each format that can be parsed by the library has its own validation method:
 
 - `validateAsIsbn10`
 - `validateAsIsbn13`
 - `validateAsEan13`
 
-They throws an `Exception` if the string passed as the first argument does not matched the required format. 
+They throw an `Exception` if the string passed as the first argument does not matched the required format. 
 
 ```php
 try {
     $input = "978-2-84344-949-9";
     $isbn13 = ISBN::validateAsIsbn13($input);
-    echo "ISBN $isbn13 is valid!";
+    echo "ISBN $input is valid!";
 } catch(Exception $e) { // Will throw because third hyphen is misplaced
     echo "ISBN $input is invalid: ".$e->getMessage();
 }
