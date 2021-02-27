@@ -1,8 +1,8 @@
 The following methods were deprecated in update 2.3.0. They will be supported until release 3.0 but using the new API (see README) is recommended.
 
-- `Isbn->isValid` and `Isbn->getErrors`
-- `Isbn-validate`
-- `Isbn-format`
+- [`Isbn->isValid` and `Isbn->getErrors`](#isbn-isvalid-and-isbn-geterrors)
+- [`Isbn-validate`](#isbn-validate)
+- [`Isbn-format`](#isbn-format)
 
 ## `Isbn->isValid` and `Isbn->getErrors`
 
