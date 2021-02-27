@@ -1,3 +1,9 @@
+The following methods were deprecated in update 2.3.0. They will be supported until release 3.0 but using the new API (see README) is recommended.
+
+- `Isbn->isValid` and `Isbn->getErrors`
+- `Isbn-validate`
+- `Isbn-format`
+
 ## `Isbn->isValid` and `Isbn->getErrors`
 
 Introduced in 2.0:
@@ -42,7 +48,7 @@ try {
 
 Note that the `Isbn::convertAs…` methods also will throws an `Exception` if input is so badly formed that in cannot be parsed, but otherwise it will still attempt to format the input event is hyphen are misplaced or checksum character is incorrect.
 
-## `validate`
+## `Isbn->validate`
 
 Introduced in 2.1.0, the `Isbn->validate` method was a more modern way to validate an input, using exception. Still, it would only throw if parsing the string was impossible, and input would still be validated if, let's say, checksum was incorrect or hyphens were misplaced. Also, it was impossible to specify against which format (ISBN-10, ISBN-13, EAN-13) the input should be validated.
 
@@ -82,7 +88,7 @@ try {
 
 Note that the `Isbn::convertAs…` methods also will throws an `Exception` if input is so badly formed that in cannot be parsed, but otherwise it will still attempt to format the input event is hyphen are misplaced or checksum character is incorrect.
 
-## `format`
+## `Isbn->format`
 
 Introduced in 2.0, the `Isbn->format` method was used to convert a string into some representation of an ISBN (ISBN-10, ISBN-13, EAN-13 or GTIN-14). It would take the target format as first argument and return a formatted string.
 
