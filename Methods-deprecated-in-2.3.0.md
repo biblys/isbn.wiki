@@ -1,6 +1,6 @@
 ## `Isbn->isValid` and `Isbn->getErrors`
 
-Introduced in 2.1.0:
+Introduced in 2.0:
 - the `Isbn->isValid` method was used to check an ISBN’s validity. It returned a boolean. 
 - the `Isbn->getErrors` method was used to get an ISBN’s validity problems. It returned a list of errors as a string. 
 
@@ -44,12 +44,12 @@ Note that the `ISBN::convertAs…` methods also will throws an `Exception` if in
 
 ## `validate`
 
-Introduced in 2.1.0, the `validate` method was a more modern way to validate an input, using exception. Still, it would only throw if parsing the string was impossible, and input would still be validated if, let's say, checksum was incorrect or hyphens were misplaced. Also, it was impossible to specify against which format (ISBN-10, ISBN-13, EAN-13) the input should be validated.
+Introduced in 2.1.0, the `Isbn->validate` method was a more modern way to validate an input, using exception. Still, it would only throw if parsing the string was impossible, and input would still be validated if, let's say, checksum was incorrect or hyphens were misplaced. Also, it was impossible to specify against which format (ISBN-10, ISBN-13, EAN-13) the input should be validated.
 
 ```php
 // Deprecated usage
 try {
-    $input = new Isbn("978-284344-949-9";
+    $input = new Isbn("978-284344-949-9");
     $input->validate();
     echo "ISBN $input is valid!";
 } catch(Exception $e) { // Will not throw while one hyphen is missing because numbers are correct
@@ -81,3 +81,43 @@ try {
 ```
 
 Note that the `ISBN::convertAs…` methods also will throws an `Exception` if input is so badly formed that in cannot be parsed, but otherwise it will still attempt to format the input event is hyphen are misplaced or checksum character is incorrect.
+
+## `format`
+
+Introduced in 2.0, the `Isbn->format` method was used to convert a string into some representation of an ISBN (ISBN-10, ISBN-13, EAN-13 or GTIN-14). It would take the target format as first argument and return a formatted string.
+
+```php
+// Deprecated usage
+try {
+    $input = new Isbn("9782843449499");
+    $isbn13 = $input->format("ISBN-13");
+    echo "ISBN-13: $isbn13"; // will output "ISBN-13: 978-2-84344-949-9"
+} catch(Exception $e) {
+    echo "An parsing error occurred while attempting to format ISBN";
+}
+```
+
+Starting from 2.3.0, `Isbn->format` will now issue a deprecation warning:
+
+> Isbn->format is deprecated and will be removed in the future. Use ISBN::convertTo… methods instead.
+
+The recommend way to do validation is now to use one of the `ISBN::convertTo…` methods introduced in 2.3.0. They do not require to instantiate an `Isbn` object and can be called statically. Each format handled by the library has its own validation method:
+
+- `ISBN::convertToIsbn10(string $input): void`
+- `ISBN::convertToIsbn13(string $input): void`
+- `ISBN::convertToEan13(string $input): void`
+- `ISBN::convertToGtin14(string $input): void`
+
+As `Isbn->format`, they return the formatted ISBN as a string.
+
+```php
+// New usage
+try {
+    $isbn13 = ISBN::convertToIsbn13("9782843449499");
+    echo "ISBN-13 $isbn13"; // Will output "ISBN-13 : 978-2-84344-949-9"
+} catch(Exception $e) {
+    echo "An parsing error occurred while attempting to format ISBN";
+}
+```
+
+Note that the `ISBN::convertAs…` methods also will throw an `Exception` if input is so badly formed that in cannot be parsed, but otherwise they will still attempt to format the input event is hyphen are misplaced or checksum character is incorrect.
