@@ -31,6 +31,8 @@ While the legacy `Isbn->format` method required you to validate a string before 
 
 [Learn more about how to upgrade from `Isbn->format` to `Isbn::convertAs…`.](https://github.com/biblys/isbn/wiki/Methods-deprecated-in-2.3.0#isbn-format)
 
+If you need to strictly validate a string against one of the format supported by the library (ISBN-10, ISBN-13, EAN-13), take a look at [the new `ISBN::validateAs…` methods](https://github.com/biblys/isbn/wiki/Validating-ISBNs-using-the-new-public-API#strict-validation-using-the-isbnvalidateas-methods), but please not that this does not replicate the behavior of `isValid`.
+
 ## `Isbn->isValid` and `Isbn->getErrors`
 
 Introduced in 2.0:
