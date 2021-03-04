@@ -33,7 +33,7 @@ But you probably don’t need to!
 
 While the legacy `Isbn->format` method required you to validate a string before attempting to convert it to target format, using one of the new `Isbn::convertAs…` methods you can directly call the method and catch exceptions.
 
-[Learn more about how to upgrade from `Isbn->format` to `Isbn::convertAs…`.](https://github.com/biblys/isbn/wiki/Methods-deprecated-in-2.3.0#isbn-format)
+[Learn more about how to upgrade from `Isbn->format` to `Isbn::convertTo…`.](https://github.com/biblys/isbn/wiki/Methods-deprecated-in-2.3.0#isbn-format)
 
 If you need to strictly validate a string against one of the format supported by the library (ISBN-10, ISBN-13, EAN-13), take a look at [the new `ISBN::validateAs…` methods](https://github.com/biblys/isbn/wiki/Validating-ISBNs-using-the-new-public-API#strict-validation-using-the-isbnvalidateas-methods), but please not that this does not replicate the behavior of `isValid`.
 
@@ -49,47 +49,17 @@ The recommend way to get validation errors is now to use one of the `Isbn::valid
 
 Note that the `Isbn::convertAs…` methods will also throw an `Exception` if input is so badly formed that in cannot be parsed, but otherwise it will still attempt to format the input event is hyphen are misplaced or checksum character is incorrect. The `Isbn->isValid` legacy method had a similar behavior.
 
-[Learn more about how to upgrade from `Isbn->format` to `Isbn::convertAs…`.](https://github.com/biblys/isbn/wiki/Methods-deprecated-in-2.3.0#isbn-format)
+[Learn more about how to upgrade from `Isbn->format` to `Isbn::convertTo…`.](https://github.com/biblys/isbn/wiki/Methods-deprecated-in-2.3.0#isbn-format)
 
 ## `Isbn->validate`
 
-Introduced in 2.1.0, the `Isbn->validate` method was a more modern way to validate an input, using exception. Still, it would only throw if parsing the string was impossible, and input would still be validated if, let's say, checksum was incorrect or hyphens were misplaced. Also, it was impossible to specify against which format (ISBN-10, ISBN-13, EAN-13) the input should be validated.
+Introduced in 2.1.0, the `Isbn->validate` now throws a deprecation warning:
 
-```php
-// Deprecated usage
-try {
-    $input = new Isbn("978-284344-949-9");
-    $input->validate();
-    echo "ISBN $input is valid!";
-} catch(Exception $e) { // Will not throw while one hyphen is missing because numbers are correct
-    echo "ISBN $input is invalid: ".$e->getMessage();
-}
-```
+> Isbn->format is deprecated and will be removed in the future. Use the Isbn::validateAs… method instead.
 
-Starting from 2.3.0, `Isbn->validate` will now issue a deprecation warning:
+It was deprecated because of its misleading name. it would only throw if parsing the string was impossible, and input would still be validated if, let's say, checksum was incorrect or hyphens were misplaced. Also, it was impossible to specify against which format (ISBN-10, ISBN-13, EAN-13) the input should be validated.
 
-> Isbn->validate is deprecated and will be removed in the future. Use Isbn::validateAs… methods instead.
-
-The recommend way to do validation is now to use one of the `Isbn::validateAs…` methods introduced in 2.3.0. They do not require to instantiate an `Isbn` object and can be called statically. Each format that can be parsed by the library has its own validation method:
-
-- `Isbn::validateAsIsbn10(string $input): void`
-- `Isbn::validateAsIsbn13(string $input): void`
-- `Isbn::validateAsEan13(string $input): void`
-
-They throw an `Exception` if the string passed as the first argument does not matched the required format. They do not return `true` for a valid input, but if now `Exception` was throwned, you can assume that input in valid.
-
-```php
-// New usage
-try {
-    $input = "978-2-84344-949-9";
-    Isbn::validateAsIsbn13($input);
-    echo "ISBN $input is valid!";
-} catch(Exception $e) { // Will throw because third hyphen is misplaced
-    echo "ISBN $input is invalid: ".$e->getMessage();
-}
-```
-
-Note that the `Isbn::convertAs…` methods also will throws an `Exception` if input is so badly formed that in cannot be parsed, but otherwise it will still attempt to format the input event is hyphen are misplaced or checksum character is incorrect.
+[Learn more about the new `Isbn::validateAs…` methods](https://github.com/biblys/isbn/wiki/Validating-ISBNs-using-the-new-public-API#strict-validation-using-the-isbnvalidateas-methods)
 
 ## `Isbn->format`
 
