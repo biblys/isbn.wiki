@@ -13,9 +13,14 @@ TLDR: if you want to replicate the exact behavior `Isbn->isValid` in your implem
 ```php
 // Legacy usage
 $isbn = new Isbn("9781234567890")
-if ($isbn->isValid()) { echo "ISBN is valid!"; }
+if ($isbn->isValid()) { 
+  echo "ISBN is valid!"; 
+}
+
 // New usage
-if (Isbn::isParsable("9781234567890")) { echo "ISBN is valid!"; }
+if (Isbn::isParsable("9781234567890")) { 
+  echo "ISBN is valid!";
+}
 ```
 
 [Learn more about the `Isbn::isParsable` method.](https://github.com/biblys/isbn/wiki/Validating-ISBNs-using-the-new-public-API#parsability-assertion-using-the--isparsable-method)
