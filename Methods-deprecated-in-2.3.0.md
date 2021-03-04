@@ -1,12 +1,16 @@
 The following methods were deprecated in update 2.3.0. They will be supported until release 3.0 but using the new API (see README) is recommended.
 
 - [`Isbn->isValid`](#isbn-isvalid)
-- [`Isbn->isValid` and `Isbn->getErrors`](#isbn-isvalid-and-isbn-geterrors)
+- [`Isbn->getErrors`](#isbn-geterrors)
 - [`Isbn-validate`](#isbn-validate)
 - [`Isbn-format`](#isbn-format)
 
 
 ## `Isbn->isValid`
+
+Introduced in 2.0, the `Isbn->isValid` method now issues a deprecation warning:
+
+> Isbn->isValid is deprecated and will be removed in the future. Use Isbn::validateAs… methods instead.
 
 TLDR: if you want to replicate the exact behavior `Isbn->isValid` in your implementation, you can replace it with `Isbn::isParsable` without instantiating the `Isbn` class.
 
@@ -33,49 +37,19 @@ While the legacy `Isbn->format` method required you to validate a string before 
 
 If you need to strictly validate a string against one of the format supported by the library (ISBN-10, ISBN-13, EAN-13), take a look at [the new `ISBN::validateAs…` methods](https://github.com/biblys/isbn/wiki/Validating-ISBNs-using-the-new-public-API#strict-validation-using-the-isbnvalidateas-methods), but please not that this does not replicate the behavior of `isValid`.
 
-## `Isbn->isValid` and `Isbn->getErrors`
+## `Isbn->getErrors`
 
-Introduced in 2.0:
-- the `Isbn->isValid` method was used to check an ISBN’s validity. It returned a boolean. 
-- the `Isbn->getErrors` method was used to get an ISBN’s validity problems. It returned a list of errors as a string. 
-
-```php
-// Deprecated usage
-$isbn = new Isbn("9781234567890");
-if ($isbn->isValid()) {
-  echo "Yay! this ISBN is valid!";
-} else {
-  $errors = $isbn->getErrors();
-  echo "Sorry, $this SBN is invalid because: $errors";
-}
-```
-
-Starting from 2.3.0, `Isbn->isValid` and `Isbn->getErrors` nows both issue a deprecation warning:
-
-> Isbn->isValid is deprecated and will be removed in the future. Use Isbn::validateAs… methods instead.
+Introduced in 2.0, the `Isbn->getErrors` now issues a deprecation warning:
 
 > Isbn->getErrors is deprecated and will be removed in the future. Use Isbn::validateAs… methods instead.
 
-The recommend way to do validation is now to use one of the `Isbn::validateAs…` methods introduced in 2.3.0. They do not require to instantiate an `Isbn` object and can be called statically. Each format that can be parsed by the library has its own validation method:
+The recommend way to get validation errors is now to use one of the `Isbn::validateAs…` methods introduced in 2.3.0. They do not require to instantiate an `Isbn` object and can be called statically. If validation fails, you can catch `Exception` to get the error message.
 
-- `Isbn::validateAsIsbn10(string $input): void`
-- `Isbn::validateAsIsbn13(string $input): void`
-- `Isbn::validateAsEan13(string $input): void`
+[Learn more about the new `Isbn::validateAs…` methods](https://github.com/biblys/isbn/wiki/Validating-ISBNs-using-the-new-public-API#strict-validation-using-the-isbnvalidateas-methods)
 
-They throw an `Exception` if the string passed as the first argument does not matched the required format. They do not return `true` for a valid input, but if now `Exception` was throwned, you can assume that input in valid.
+Note that the `Isbn::convertAs…` methods will also throw an `Exception` if input is so badly formed that in cannot be parsed, but otherwise it will still attempt to format the input event is hyphen are misplaced or checksum character is incorrect. The `Isbn->isValid` legacy method had a similar behavior.
 
-```php
-// New usage
-try {
-    $input = "978-2-84344-949-9";
-    Isbn::validateAsIsbn13($input);
-    echo "ISBN $input is valid!";
-} catch(Exception $e) { // Will throw because third hyphen is misplaced
-    echo "ISBN $input is invalid: ".$e->getMessage();
-}
-```
-
-Note that the `Isbn::convertAs…` methods also will throws an `Exception` if input is so badly formed that in cannot be parsed, but otherwise it will still attempt to format the input event is hyphen are misplaced or checksum character is incorrect.
+[Learn more about how to upgrade from `Isbn->format` to `Isbn::convertAs…`.](https://github.com/biblys/isbn/wiki/Methods-deprecated-in-2.3.0#isbn-format)
 
 ## `Isbn->validate`
 
