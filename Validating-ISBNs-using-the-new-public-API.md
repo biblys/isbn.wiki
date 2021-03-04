@@ -26,7 +26,7 @@ try {
 ```
 
 
-### Parsability assertion using the  `isParsable` method
+## Parsability assertion using the  `isParsable` method
 
 The [2.4.0](https://github.com/biblys/isbn/releases/tag/2.4.0) update introduced a new method:
 
