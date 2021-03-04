@@ -1,8 +1,30 @@
 The following methods were deprecated in update 2.3.0. They will be supported until release 3.0 but using the new API (see README) is recommended.
 
+- [`Isbn->isValid`](#isbn-isvalid)
 - [`Isbn->isValid` and `Isbn->getErrors`](#isbn-isvalid-and-isbn-geterrors)
 - [`Isbn-validate`](#isbn-validate)
 - [`Isbn-format`](#isbn-format)
+
+
+## `Isbn->isValid`
+
+TLDR: if you want to replicate the exact behavior `Isbn->isValid` in your implementation, you can replace it with `Isbn::isParsable` without instantiating the `Isbn` class.
+
+```php
+// Legacy usage
+$isbn = new Isbn("9781234567890")
+if ($isbn->isValid()) { echo "ISBN is valid!"; }
+// New usage
+if (Isbn::isParsable("9781234567890")) { echo "ISBN is valid!"; }
+```
+
+[Learn more about the `Isbn::isParsable` method.](https://github.com/biblys/isbn/wiki/Validating-ISBNs-using-the-new-public-API#parsability-assertion-using-the--isparsable-method)
+
+But you probably don’t need to! 
+
+While the legacy `Isbn->format` method required you to validate a string before attempting to convert it to target format, using one of the new `Isbn::convertAs…` methods you can directly call the method and catch exceptions.
+
+[Learn more about how to upgrade from `Isbn->format` to `Isbn::convertAs…`.](https://github.com/biblys/isbn/wiki/Methods-deprecated-in-2.3.0#isbn-format)
 
 ## `Isbn->isValid` and `Isbn->getErrors`
 
