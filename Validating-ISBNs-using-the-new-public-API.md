@@ -4,7 +4,7 @@ The [2.3.0](https://github.com/biblys/isbn/releases/tag/2.3.0) update introduced
 
 - `Isbn::validateAsIsbn10 ( string $value ) : void`
 - `Isbn::validateAsIsbn13 ( string $value ) : void`
-- `Isbn::validatAsEan13 ( string $value ) : void`
+- `Isbn::validateAsEan13 ( string $value ) : void`
 
 These methods are the recommended way if you want to strictly assert that a string is a valid ISBN-10, ISBN-13 or EAN-13.
 
