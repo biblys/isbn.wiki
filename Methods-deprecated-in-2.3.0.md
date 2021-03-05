@@ -80,7 +80,7 @@ Starting from 2.3.0, `Isbn->format` will now issue a deprecation warning:
 
 > Isbn->format is deprecated and will be removed in the future. Use Isbn::convertTo… methods instead.
 
-The recommend way to do validation is now to use one of the `Isbn::convertTo…` methods introduced in 2.3.0. They do not require to instantiate an `Isbn` object and can be called statically. Each format handled by the library has its own validation method:
+The recommend way to do validation is now to use one of the `Isbn::convertTo…` methods introduced in 2.3.0. They do not require to instantiate an `Isbn` object and can be called statically. Each format handled by the library has its own convert method:
 
 - `Isbn::convertToIsbn10(string $input): void`
 - `Isbn::convertToIsbn13(string $input): void`
