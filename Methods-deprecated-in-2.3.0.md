@@ -2,8 +2,8 @@ The following methods were deprecated in update 2.3.0. They will be supported un
 
 - [`Isbn->isValid`](#isbn-isvalid)
 - [`Isbn->getErrors`](#isbn-geterrors)
-- [`Isbn-validate`](#isbn-validate)
-- [`Isbn-format`](#isbn-format)
+- [`Isbn->validate`](#isbn-validate)
+- [`Isbn->format`](#isbn-format)
 
 
 ## `Isbn->isValid`
